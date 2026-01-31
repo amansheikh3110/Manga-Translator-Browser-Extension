@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            width: 300px;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #1e293b;
+            color: #f8fafc;
+        }
+        
+        .header {
+            padding: 20px;
+            background: linear-gradient(135deg, #6366f1, #4f46e5);
+            text-align: center;
+        }
+        
+        .header h1 { font-size: 18px; margin-bottom: 4px; }
+        .header p { font-size: 12px; opacity: 0.9; }
+        
+        .status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 20px;
+            background: #334155;
+        }
+        
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #6b7280;
+        }
+        .status-dot.online { background: #10b981; }
+        .status-dot.offline { background: #ef4444; }
+        
+        .content { padding: 20px; }
+        
+        .btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-bottom: 10px;
+            transition: all 0.2s;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #6366f1, #4f46e5);
+            color: white;
+        }
+        .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(99,102,241,0.4); }
+        .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+        
+        .btn-secondary {
+            background: #334155;
+            color: #f8fafc;
+        }
+        .btn-secondary:hover { background: #475569; }
+        
+        .shortcut {
+            text-align: center;
+            padding: 12px;
+            background: #0f172a;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+        
+        .shortcut-key {
+            display: inline-block;
+            padding: 4px 10px;
+            background: #334155;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 13px;
+            margin: 0 4px;
+        }
+        
+        .footer {
+            padding: 12px 20px;
+            background: #0f172a;
+            text-align: center;
+            font-size: 11px;
+            color: #64748b;
+        }
+        
+        .footer a { color: #6366f1; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Manga Translator</h1>
+        <p>Japanese & Korean Translation</p>
+    </div>
+    
+    <div class="status">
+        <div class="status-dot" id="statusDot"></div>
+        <span id="statusText">Checking server...</span>
+    </div>
+    
+    <div class="content">
+        <button class="btn btn-primary" id="translateBtn">
+            📷 Translate This Page
+        </button>
+        
+        <button class="btn btn-secondary" id="clearBtn">
+            Clear Translations
+        </button>
+        
+        <div class="shortcut">
+            Keyboard: <span class="shortcut-key">Alt</span> + <span class="shortcut-key">T</span>
+        </div>
+    </div>
+    
+    <div class="footer">
+        Server: <a href="http://127.0.0.1:8000" target="_blank">http://127.0.0.1:8000</a>
+    </div>
+    
+    <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+# Manga Translator Configuration
+# ================================
+
+# Server Settings
+server:
+  host: "127.0.0.1"
+  port: 8000
+  debug: true
+
+# OCR Settings
+ocr:
+  engine: "easyocr"  # Options: easyocr, tesseract
+  languages: ["ja", "en"]  # Japanese and English (EasyOCR limitation)
+  gpu: false  # CPU is more reliable across different systems
+  confidence_threshold: 0.1  # Lower threshold to catch more text
+
+# Text Detection Settings
+text_detection:
+  engine: "craft"  # Options: craft, east, opencv
+  # CRAFT specific settings
+  craft:
+    text_threshold: 0.7
+    link_threshold: 0.4
+    low_text: 0.4
+    canvas_size: 1280
+    mag_ratio: 1.5
+
+# Image Preprocessing Settings
+# NOTE: Heavy preprocessing DAMAGES manga text - keep most of these OFF
+preprocessing:
+  enabled: false  # Disable preprocessing - manga images are already clean
+  grayscale: false  # DON'T convert to grayscale - loses color info EasyOCR uses
+  contrast_enhancement: false
+  contrast_factor: 1.2
+  denoise: false  # DON'T denoise - can blur text
+  denoise_strength: 5
+  sharpen: false
+  upscale: false  # DON'T upscale - can distort text
+  upscale_factor: 2
+  min_dimension: 800
+
+# Translation Settings
+translation:
+  engine: "google"  # Options: deepl, google, libretranslate
+  source_language: "ja"
+  target_language: "en"
+  # DeepL API key (if using DeepL)
+  deepl_api_key: ""
+  # Cache translations to avoid repeated API calls
+  cache_enabled: true
+
+# Layout Settings
+layout:
+  # Reading order detection
+  reading_order: "rtl"  # Right-to-left for Japanese manga
+  # Text fitting
+  auto_font_size: true
+  min_font_size: 10
+  max_font_size: 36
+  # Overflow handling
+  overflow_mode: "shrink"  # Options: shrink, truncate, wrap
+
+# Rendering Settings
+rendering:
+  # Background handling
+  background_color: [255, 255, 255]  # White background for text area
+  background_opacity: 0.95
+  # Text styling
+  font_family: "Arial"
+  font_color: [0, 0, 0]  # Black text
+  text_alignment: "center"
+  padding: 5
+  # Outline for readability
+  outline_enabled: true
+  outline_color: [255, 255, 255]
+  outline_width: 2
+
+# File Paths
+paths:
+  uploads: "uploads"
+  outputs: "outputs"
+  fonts: "fonts"
+  cache: "cache"
+
+# Logging
+logging:
+  level: "INFO"
+  file: "translator.log"
